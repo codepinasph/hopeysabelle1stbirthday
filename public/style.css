@@ -4,9 +4,9 @@
 #openRsvp{position:relative;z-index:1}
 .rsvp-callout{position:absolute;bottom:calc(100% + 1px);left:50%;width:142px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0;pointer-events:auto;white-space:nowrap;animation:rsvp-bounce 1.75s ease-in-out infinite;filter:drop-shadow(0 2px 4px #55226645)}
 .rsvp-callout-label{font:italic 700 17px/1.1 Georgia,serif;letter-spacing:.15px;color:#642473;background:#fff5fbea;border:1.5px solid #a56cb8;border-radius:30px;padding:7px 12px;box-shadow:inset 0 0 0 2px #fff8}
-.rsvp-curly-arrow{width:86px;height:43px;overflow:visible;stroke-linecap:round;stroke-linejoin:round}
-.arrow-outline{stroke:#fff7fd;stroke-width:8}
-.arrow-ink{stroke:#823e9a;stroke-width:4}
+.rsvp-curly-arrow{width:72px;height:54px;overflow:visible;stroke-linecap:round;stroke-linejoin:round}
+.arrow-outline{stroke:#fff7fd;stroke-width:7}
+.arrow-ink{stroke:#823e9a;stroke-width:3.25}
 @keyframes rsvp-bounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-8px)}}
-@media(max-height:420px){.rsvp-callout-label{font-size:14px;padding:5px 9px}.rsvp-curly-arrow{width:65px;height:33px}}
+@media(max-height:420px){.rsvp-callout-label{font-size:14px;padding:5px 9px}.rsvp-curly-arrow{width:58px;height:43px}}
 @media(prefers-reduced-motion:reduce){.rsvp-callout{animation:none}}
