@@ -60,6 +60,7 @@
   .date-text{left:8%;top:56%;width:34%;height:10%}
   .place-text{left:8%;top:66.5%;width:31%;height:9.5%}
   .qr{left:6.5%;top:80.5%;width:22%;height:13.5%}
+  .map-link{left:38%;top:66.5%}
   .actions{bottom:max(7px,env(safe-area-inset-bottom));z-index:10}
   .rsvp-callout{bottom:calc(100% + 10px)}
 }
@@ -67,7 +68,7 @@
 /* Clean, rebuilt artwork links aligned to the printed date and venue rows. */
 .art-link{position:absolute;z-index:3;display:inline-flex;align-items:center;justify-content:center;border:1px solid #c597d2;border-radius:20px;background:#fff6fded;color:#71317e;padding:2px 5px;font:700 clamp(8px,1.5vw,12px) system-ui;white-space:nowrap;box-shadow:0 2px 6px #793c8740;cursor:pointer}
 .calendar-link{left:35%;top:54.5%;min-height:20px}
-.map-link{left:31.5%;top:65.2%;min-height:20px}
+.map-link{left:31.5%;top:65.2%;min-height:20px;transform:translateY(.5cm)}
 .art-hotspot{position:absolute;z-index:2;border:0;background:transparent;padding:0;cursor:pointer;border-radius:6px}
 .art-hotspot:focus-visible{outline:3px solid #a43fc2;outline-offset:2px}
 .date-text{left:7%;top:48.8%;width:31%;height:9.5%}
@@ -111,7 +112,6 @@
 }
 
 @media(max-width:600px){
-  .map-link{display:none!important}
   .stage{position:fixed;inset:0;display:block;padding:0}
   .backdrop{display:none}
   body{background:#ead6eb}
