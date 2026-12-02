@@ -21,6 +21,35 @@
 .reminder-actions{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
 .reminder-actions .primary,.reminder-actions .secondary{min-height:40px;padding:9px 10px;font-size:12px}
 
+/* Responsive landscape presentation */
+.poster{width:min(100vw,calc(100dvh * 1.3311));height:auto;aspect-ratio:1447/1087;max-height:calc(100dvh - 92px);overflow:visible;border:8px solid #fffafd;border-radius:14px;box-shadow:0 0 0 3px #d9b3e2,0 0 0 7px #fff4f8,0 14px 40px #5a2d6945}
+.poster::before,.poster::after{position:absolute;z-index:6;pointer-events:none;color:#a66ab4;text-shadow:0 1px #fff,0 0 8px #fff;font-size:clamp(16px,2vw,24px);line-height:1}
+.poster::before{content:"❀  ✿  ❀";left:50%;top:-17px;transform:translateX(-50%);white-space:nowrap}
+.poster::after{content:"🌸";right:-8px;bottom:-10px;filter:drop-shadow(0 2px 3px #8b5b9570)}
+.poster img{object-fit:cover;border-radius:7px}
+.backdrop{background-position:center}
+.date-text{left:4.2%;top:38.5%;width:25%;height:15%}
+.place-text{left:4.2%;top:62.5%;width:23%;height:10.5%}
+.calendar-link,.map-link{display:none}
+.qr{left:5.2%;top:66.5%;width:11.5%;height:19.5%}
+.actions{z-index:5}
+.rsvp-callout{bottom:calc(100% + 8px)}
+.popup-countdown{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 14px;padding:7px 8px;border:1px solid #ead1ed;border-radius:14px;background:#fff8}
+.popup-countdown-label{font:700 11px Georgia,serif;color:#71317e}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,46px);gap:3px}
+.countdown-grid div{display:grid;text-align:center}
+.countdown-grid strong{font:700 16px Georgia,serif;color:#71317e;line-height:1}
+.countdown-grid span{font-size:8px;font-weight:700;text-transform:uppercase;color:#8d668f;margin-top:3px}
+@media(max-aspect-ratio:4/3){
+  .poster{width:100vw;height:auto;max-height:none}
+  .actions{bottom:max(7px,env(safe-area-inset-bottom))}
+}
+@media(max-width:560px){
+  .countdown-grid{grid-template-columns:repeat(4,42px)}
+  .countdown-grid strong{font-size:14px}
+  .countdown-grid span{font-size:7px}
+}
+
 /* Clean, rebuilt artwork links aligned to the printed date and venue rows. */
 .art-link{position:absolute;z-index:3;display:inline-flex;align-items:center;justify-content:center;border:1px solid #c597d2;border-radius:20px;background:#fff6fded;color:#71317e;padding:2px 5px;font:700 clamp(8px,1.5vw,12px) system-ui;white-space:nowrap;box-shadow:0 2px 6px #793c8740;cursor:pointer}
 .calendar-link{left:35%;top:54.5%;min-height:20px}

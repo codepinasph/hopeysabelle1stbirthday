@@ -31,3 +31,22 @@ try{const res=await fetch('/api/rsvp',{method:'POST',headers:{'Content-Type':'ap
 
 // Browsers require a gesture before audio playback. Keep explicit mute preference.
 document.addEventListener('click',e=>{if(!e.target.closest('#music')&&!musicStarted&&!musicOptOut)startMusic();},{passive:true});
+
+const birthday=new Date('2027-01-16T14:00:00+08:00');
+function updateCountdown(){
+  let remaining=Math.max(0,birthday.getTime()-Date.now());
+  const days=Math.floor(remaining/86400000);remaining-=days*86400000;
+  const hours=Math.floor(remaining/3600000);remaining-=hours*3600000;
+  const minutes=Math.floor(remaining/60000);remaining-=minutes*60000;
+  const seconds=Math.floor(remaining/1000);
+  $('countDays').textContent=String(days);
+  $('countHours').textContent=String(hours).padStart(2,'0');
+  $('countMinutes').textContent=String(minutes).padStart(2,'0');
+  $('countSeconds').textContent=String(seconds).padStart(2,'0');
+  if(Date.now()>=birthday.getTime()){
+    const popupLabel=document.querySelector('.popup-countdown-label');
+    if(popupLabel)popupLabel.textContent='Today we celebrate!';
+  }
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
