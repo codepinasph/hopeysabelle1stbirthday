@@ -22,16 +22,16 @@
 .reminder-actions .primary,.reminder-actions .secondary{min-height:40px;padding:9px 10px;font-size:12px}
 
 /* Responsive landscape presentation */
-.poster{width:min(100vw,calc(100dvh * 1.3311));height:auto;aspect-ratio:1447/1087;max-height:calc(100dvh - 92px);overflow:visible;border:8px solid #fffafd;border-radius:14px;box-shadow:0 0 0 3px #d9b3e2,0 0 0 7px #fff4f8,0 14px 40px #5a2d6945}
+.poster{width:min(100vw,calc(100dvh * .75));height:auto;aspect-ratio:1086/1448;max-height:calc(100dvh - 92px);overflow:visible;border:8px solid #fffafd;border-radius:14px;box-shadow:0 0 0 3px #d9b3e2,0 0 0 7px #fff4f8,0 14px 40px #5a2d6945}
 .poster::before,.poster::after{position:absolute;z-index:6;pointer-events:none;color:#a66ab4;text-shadow:0 1px #fff,0 0 8px #fff;font-size:clamp(16px,2vw,24px);line-height:1}
 .poster::before{content:"❀  ✿  ❀";left:50%;top:-17px;transform:translateX(-50%);white-space:nowrap}
 .poster::after{content:"🌸";right:-8px;bottom:-10px;filter:drop-shadow(0 2px 3px #8b5b9570)}
 .poster img{object-fit:cover;border-radius:7px}
 .backdrop{background-position:center}
-.date-text{left:4.2%;top:38.5%;width:25%;height:15%}
-.place-text{left:4.2%;top:62.5%;width:23%;height:10.5%}
+.date-text{left:7%;top:46%;width:33%;height:14%}
+.place-text{left:7%;top:58.5%;width:30%;height:11%}
 .calendar-link,.map-link{display:none}
-.qr{left:5.2%;top:66.5%;width:11.5%;height:19.5%}
+.qr{left:6.5%;top:79.5%;width:21.5%;height:16.5%}
 .actions{z-index:5}
 .rsvp-callout{bottom:calc(100% + 8px)}
 .popup-countdown{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 14px;padding:7px 8px;border:1px solid #ead1ed;border-radius:14px;background:#fff8}
@@ -50,6 +50,20 @@
   .countdown-grid span{font-size:7px}
 }
 
+@media(max-width:600px) and (orientation:portrait){
+  .backdrop{display:none}
+  body{background:#ead6eb}
+  .stage{display:block}
+  .poster{position:absolute!important;inset:0;margin:0;width:100vw!important;height:100dvh!important;max-height:none!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  .poster::before,.poster::after{display:none}
+  .poster img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:0!important}
+  .date-text{left:8%;top:56%;width:34%;height:10%}
+  .place-text{left:8%;top:66.5%;width:31%;height:9.5%}
+  .qr{left:6.5%;top:80.5%;width:22%;height:13.5%}
+  .actions{bottom:max(7px,env(safe-area-inset-bottom));z-index:10}
+  .rsvp-callout{bottom:calc(100% + 10px)}
+}
+
 /* Clean, rebuilt artwork links aligned to the printed date and venue rows. */
 .art-link{position:absolute;z-index:3;display:inline-flex;align-items:center;justify-content:center;border:1px solid #c597d2;border-radius:20px;background:#fff6fded;color:#71317e;padding:2px 5px;font:700 clamp(8px,1.5vw,12px) system-ui;white-space:nowrap;box-shadow:0 2px 6px #793c8740;cursor:pointer}
 .calendar-link{left:35%;top:54.5%;min-height:20px}
@@ -59,5 +73,63 @@
 .date-text{left:7%;top:48.8%;width:31%;height:9.5%}
 .place-text{left:7%;top:61.2%;width:34%;height:9.5%}
 .date .hint,.venue .hint{display:none!important}
+
+/* Device-ready portrait sizing. */
+@media(min-width:601px){
+  .stage{padding:12px}
+  .backdrop{display:block}
+  .poster{
+    width:min(92vw,calc((100dvh - 112px)*.75));
+    height:auto;
+    max-height:none;
+    aspect-ratio:1086/1448;
+    border:7px solid #fffafd;
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .poster img{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:8px}
+  .poster::before,.poster::after{display:block}
+  .actions{bottom:max(8px,env(safe-area-inset-bottom))}
+}
+
+@media(min-width:601px) and (orientation:landscape){
+  .poster{
+    width:min(52vw,calc((100dvh - 112px)*.75));
+  }
+  .poster::before{font-size:18px}
+}
+
+@media(max-width:600px){
+  .stage{position:fixed;inset:0;display:block;padding:0}
+  .backdrop{display:none}
+  body{background:#ead6eb}
+  .poster{
+    position:absolute;
+    inset:0;
+    width:100vw!important;
+    height:100dvh!important;
+    max-height:none;
+    margin:0;
+    aspect-ratio:auto;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .poster img{width:100%;height:100%;object-fit:cover;object-position:center 34%;border-radius:0}
+  .poster::before,.poster::after{display:none}
+  .actions{bottom:max(6px,env(safe-area-inset-bottom));z-index:20}
+  .rsvp-callout{bottom:calc(100% + 6px)}
+  .reminder-dialog{width:calc(100vw - 28px);max-width:390px}
+  .qr{left:6.5%;top:80.5%;width:22%;height:13.5%}
+  .date-text{left:7.5%;top:56%;width:34%;height:10%}
+  .place-text{left:7.5%;top:66.5%;width:31%;height:9.5%}
+}
+
+@media(max-width:600px) and (orientation:landscape){
+  .poster img{object-fit:cover;object-position:center}
+  .actions{bottom:5px}
+  .rsvp-callout-label{font-size:13px;padding:5px 8px}
+  .rsvp-curly-arrow{width:58px;height:34px}
+}
 .date::after{content:"＋ Calendar";position:absolute;left:100%;top:-15%;transform:translateY(-50%);font:700 clamp(8px,1.5vw,12px) system-ui;background:#fff6fded;color:#71317e;padding:2px 5px;border:1px solid #c597d2;border-radius:20px;white-space:nowrap;box-shadow:0 2px 6px #793c8740;pointer-events:none}
 .venue::after{content:"↗ Map";position:absolute;left:100%;top:30%;transform:translateY(-50%);font:700 clamp(8px,1.5vw,12px) system-ui;background:#fff6fded;color:#71317e;padding:2px 5px;border:1px solid #c597d2;border-radius:20px;white-space:nowrap;box-shadow:0 2px 6px #793c8740;pointer-events:none}
