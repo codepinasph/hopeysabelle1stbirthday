@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id);
 const rsvp=$('rsvpDialog'),cal=$('calendarDialog');
 const reminder=$('rsvpReminderDialog');
+window.setTimeout(()=>{if(!reminder.open&&!rsvp.open&&!cal.open)reminder.showModal();},350);
 function openCalendar(){cal.showModal();}
 $('date').onclick=openCalendar;$('calendarShortcut').onclick=openCalendar;
 $('openRsvp').onclick=()=>rsvp.showModal();

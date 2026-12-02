@@ -27,7 +27,7 @@
 .poster::before{content:"❀  ✿  ❀";left:50%;top:-17px;transform:translateX(-50%);white-space:nowrap}
 .poster::after{content:"🌸";right:-8px;bottom:-10px;filter:drop-shadow(0 2px 3px #8b5b9570)}
 .poster img{object-fit:cover;border-radius:7px}
-.backdrop{background-position:center}
+.backdrop{background-position:center;background-image:url('/invitation-desktop.webp')}
 .date-text{left:7%;top:46%;width:33%;height:14%}
 .place-text{left:7%;top:58.5%;width:30%;height:11%}
 .calendar-link,.map-link{display:none}
@@ -111,6 +111,7 @@
 }
 
 @media(max-width:600px){
+  .map-link{display:none!important}
   .stage{position:fixed;inset:0;display:block;padding:0}
   .backdrop{display:none}
   body{background:#ead6eb}
