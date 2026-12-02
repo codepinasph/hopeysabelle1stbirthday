@@ -1,11 +1,17 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const rsvp=$('rsvpDialog'),cal=$('calendarDialog');
+const reminder=$('rsvpReminderDialog');
 function openCalendar(){cal.showModal();}
 $('date').onclick=openCalendar;$('calendarShortcut').onclick=openCalendar;
 $('openRsvp').onclick=()=>rsvp.showModal();
+$('reminderRsvp').onclick=function(){
+  reminder.close();
+  window.setTimeout(()=>{if(!rsvp.open)rsvp.showModal();},50);
+};
+$('dateText').onclick=()=>openCalendar();
+for(const d of [rsvp,cal,reminder]){d.addEventListener('click',e=>{if(e.target===d){const rect=d.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)d.close();}});}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-for(const d of [rsvp,cal]){d.addEventListener('click',e=>{if(e.target===d){const rect=d.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)d.close();}});}
 for(const id of ['adults','children']){for(let i=0;i<=10;i++)$(id).add(new Option(i,i));}$('adults').value='1';
 const f=$('rsvpForm');function attendanceChanged(){const yes=f.elements.attendance.value==='Yes';$('guestCounts').hidden=!yes;$('adults').disabled=!yes;$('children').disabled=!yes;}
 f.querySelectorAll('[name=attendance]').forEach(el=>el.addEventListener('change',attendanceChanged));attendanceChanged();
